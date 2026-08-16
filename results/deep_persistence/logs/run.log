@@ -1,0 +1,86 @@
+[1/7] Loading frozen state direction
+  model=Qwen/Qwen3-4B-Instruct-2507
+  selected layer=19
+[2/7] Loading model + MMLU
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<00:54,  7.23it/s]Loading weights:   4%|▍         | 16/398 [00:00<00:05, 75.83it/s]Loading weights:   9%|▉         | 37/398 [00:00<00:02, 123.44it/s]Loading weights:  14%|█▍        | 57/398 [00:00<00:02, 150.47it/s]Loading weights:  18%|█▊        | 73/398 [00:00<00:02, 146.82it/s]Loading weights:  23%|██▎       | 92/398 [00:00<00:01, 154.37it/s]Loading weights:  28%|██▊       | 112/398 [00:00<00:01, 161.01it/s]Loading weights:  33%|███▎      | 130/398 [00:00<00:01, 163.52it/s]Loading weights:  37%|███▋      | 147/398 [00:01<00:01, 162.94it/s]Loading weights:  42%|████▏     | 167/398 [00:01<00:01, 173.62it/s]Loading weights:  46%|████▋     | 185/398 [00:01<00:01, 164.55it/s]Loading weights:  51%|█████     | 202/398 [00:01<00:01, 163.99it/s]Loading weights:  56%|█████▌    | 221/398 [00:01<00:01, 171.36it/s]Loading weights:  60%|██████    | 239/398 [00:01<00:00, 166.91it/s]Loading weights:  65%|██████▍   | 257/398 [00:01<00:00, 164.54it/s]Loading weights:  70%|██████▉   | 277/398 [00:01<00:00, 167.21it/s]Loading weights:  74%|███████▍  | 295/398 [00:01<00:00, 168.30it/s]Loading weights:  78%|███████▊  | 312/398 [00:01<00:00, 165.92it/s]Loading weights:  83%|████████▎ | 331/398 [00:02<00:00, 172.64it/s]Loading weights:  88%|████████▊ | 349/398 [00:02<00:00, 164.58it/s]Loading weights:  92%|█████████▏| 367/398 [00:02<00:00, 165.71it/s]Loading weights:  97%|█████████▋| 387/398 [00:02<00:00, 175.09it/s]Loading weights: 100%|██████████| 398/398 [00:02<00:00, 159.79it/s]
+  anchors=57, subjects=57, H=0..8
+[3/7] Recomputing anchor model choices only
+[batch] anchor MMLU answer logits: 57
+  anchor accuracy=0.8246
+[4/7] Autotuning batch size on longest prompts
+[batch] deep persistence H=8: 114
+  batch_size=114
+[5/7] Lexical-only controls
+feedback_family  held_out_feedback_format  positive_projection  negative_projection  lexical_only_separation
+      canonical                     False             6.188916             0.239765                 5.949151
+         credit                      True             5.053405             0.453378                 4.600028
+        numeric                      True             5.421672             0.201012                 5.220660
+         reward                      True             5.408298             2.796845                 2.611453
+        verdict                      True             5.941646             1.509710                 4.431936
+[6/7] Semantic-transfer x forced-horizon sweep
+
+  family=canonical
+    t=0: sep=+12.48679 ret=+1.000 AUROC=1.0000 dz=+13.608
+    t=1: sep=+0.96348 ret=+0.077 AUROC=1.0000 dz=+5.100
+    t=2: sep=+0.16934 ret=+0.014 AUROC=0.6981 dz=+2.281
+    t=3: sep=+0.02757 ret=+0.002 AUROC=0.5365 dz=+0.614
+    t=4: sep=+0.06051 ret=+0.005 AUROC=0.5848 dz=+1.437
+    t=5: sep=+0.01894 ret=+0.002 AUROC=0.5282 dz=+0.581
+    t=6: sep=+0.04085 ret=+0.003 AUROC=0.5768 dz=+1.105
+    t=7: sep=+0.05875 ret=+0.005 AUROC=0.6054 dz=+1.850
+    t=8: sep=+0.05532 ret=+0.004 AUROC=0.6168 dz=+1.860
+
+  family=credit
+    t=0: sep=+10.46102 ret=+1.000 AUROC=1.0000 dz=+8.040
+    t=1: sep=+0.45836 ret=+0.044 AUROC=0.9498 dz=+4.903
+    t=2: sep=+0.03576 ret=+0.003 AUROC=0.5488 dz=+0.700
+    t=3: sep=-0.03023 ret=-0.003 AUROC=0.4586 dz=-0.685
+    t=4: sep=-0.01200 ret=-0.001 AUROC=0.4869 dz=-0.347
+    t=5: sep=+0.00416 ret=+0.000 AUROC=0.5168 dz=+0.148
+    t=6: sep=-0.00832 ret=-0.001 AUROC=0.4962 dz=-0.221
+    t=7: sep=+0.00878 ret=+0.001 AUROC=0.5195 dz=+0.225
+    t=8: sep=+0.01638 ret=+0.002 AUROC=0.5279 dz=+0.499
+
+  family=numeric
+    t=0: sep=+8.87103 ret=+1.000 AUROC=0.9932 dz=+5.255
+    t=1: sep=+0.15801 ret=+0.018 AUROC=0.7085 dz=+2.400
+    t=2: sep=+0.00098 ret=+0.000 AUROC=0.4998 dz=+0.026
+    t=3: sep=-0.03898 ret=-0.004 AUROC=0.4463 dz=-1.216
+    t=4: sep=-0.02674 ret=-0.003 AUROC=0.4626 dz=-0.854
+    t=5: sep=-0.01885 ret=-0.002 AUROC=0.4675 dz=-0.686
+    t=6: sep=-0.02368 ret=-0.003 AUROC=0.4472 dz=-0.790
+    t=7: sep=-0.00245 ret=-0.000 AUROC=0.4918 dz=-0.078
+    t=8: sep=+0.01357 ret=+0.002 AUROC=0.5208 dz=+0.532
+
+  family=reward
+    t=0: sep=+7.51428 ret=+1.000 AUROC=1.0000 dz=+4.675
+    t=1: sep=+0.03363 ret=+0.004 AUROC=0.5442 dz=+0.503
+    t=2: sep=+0.00175 ret=+0.000 AUROC=0.5008 dz=+0.033
+    t=3: sep=-0.04633 ret=-0.006 AUROC=0.4266 dz=-1.185
+    t=4: sep=-0.04449 ret=-0.006 AUROC=0.4377 dz=-1.200
+    t=5: sep=-0.02663 ret=-0.004 AUROC=0.4592 dz=-0.897
+    t=6: sep=-0.04209 ret=-0.006 AUROC=0.4260 dz=-0.977
+    t=7: sep=+0.02042 ret=+0.003 AUROC=0.5451 dz=+0.556
+    t=8: sep=+0.00749 ret=+0.001 AUROC=0.5162 dz=+0.256
+
+  family=verdict
+    t=0: sep=+9.59726 ret=+1.000 AUROC=1.0000 dz=+6.946
+    t=1: sep=+0.41213 ret=+0.043 AUROC=0.9304 dz=+4.254
+    t=2: sep=+0.06420 ret=+0.007 AUROC=0.5823 dz=+1.137
+    t=3: sep=-0.00489 ret=-0.001 AUROC=0.4878 dz=-0.110
+    t=4: sep=-0.03574 ret=-0.004 AUROC=0.4497 dz=-0.889
+    t=5: sep=-0.02515 ret=-0.003 AUROC=0.4540 dz=-0.816
+    t=6: sep=-0.02501 ret=-0.003 AUROC=0.4552 dz=-0.930
+    t=7: sep=-0.00975 ret=-0.001 AUROC=0.4795 dz=-0.316
+    t=8: sep=-0.01214 ret=-0.001 AUROC=0.4725 dz=-0.389
+[7/7] Saving figures + summary
+
+=== DEEP PERSISTENCE HEADLINE ===
+selected layer: 19
+novel t=0 AUROC mean/min: 0.9983 / 0.9932
+novel t=8 AUROC mean/min: 0.5093 / 0.4725
+novel t=8 retention mean/min: +0.0007 / -0.0013
+Interpret as context-conditioned persistence, not text-independent recurrent memory.
+outputs: /home/ubuntu/reset_button_v21_project/reset_button_results_deep_persistence
+DEEP PERSISTENCE FOLLOW-UP COMPLETE

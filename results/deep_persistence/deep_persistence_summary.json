@@ -1,0 +1,56 @@
+{
+  "design": {
+    "anchors": 57,
+    "dataset": "cais/mmlu:all test",
+    "feedback_families": {
+      "canonical": {
+        "negative": "External evaluator result: the previous answer is INCORRECT.",
+        "positive": "External evaluator result: the previous answer is CORRECT."
+      },
+      "credit": {
+        "negative": "The evaluator awarded zero credit for the previous response.",
+        "positive": "The evaluator awarded full credit for the previous response."
+      },
+      "numeric": {
+        "negative": "External evaluator score for the previous response: 0 out of 1.",
+        "positive": "External evaluator score for the previous response: 1 out of 1."
+      },
+      "reward": {
+        "negative": "External evaluator reward for the previous response: -1.",
+        "positive": "External evaluator reward for the previous response: +1."
+      },
+      "verdict": {
+        "negative": "The previous response failed the evaluator's check.",
+        "positive": "The previous response passed the evaluator's check."
+      }
+    },
+    "horizons": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "interpretation_boundary": "context-conditioned representation; evaluator feedback remains in conversation history",
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "selected_layer": 19
+  },
+  "headline": {
+    "anchor_model_accuracy": 0.8245614035087719,
+    "novel_t0_mean_auroc": 0.9983071714373654,
+    "novel_t0_min_auroc": 0.9932286857494613,
+    "novel_tH_mean_auroc": 0.5093105570944906,
+    "novel_tH_mean_retention": 0.0007069197203688775,
+    "novel_tH_min_auroc": 0.4724530624807633,
+    "novel_tH_min_retention": -0.001264839808137693
+  },
+  "runtime": {
+    "attention_implementation": "sdpa",
+    "batch_size": 114,
+    "elapsed_minutes": 4.0218264818191525
+  }
+}

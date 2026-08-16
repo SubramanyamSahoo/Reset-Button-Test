@@ -1,0 +1,84 @@
+nohup: ignoring input
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[1/8] Loading model
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<00:56,  7.09it/s]Loading weights:   4%|▍         | 16/398 [00:00<00:05, 74.41it/s]Loading weights:   9%|▉         | 37/398 [00:00<00:02, 122.04it/s]Loading weights:  15%|█▍        | 58/398 [00:00<00:02, 145.82it/s]Loading weights:  19%|█▊        | 74/398 [00:00<00:02, 149.33it/s]Loading weights:  23%|██▎       | 92/398 [00:00<00:02, 145.46it/s]Loading weights:  29%|██▊       | 114/398 [00:00<00:01, 159.97it/s]Loading weights:  33%|███▎      | 132/398 [00:00<00:01, 164.41it/s]Loading weights:  37%|███▋      | 149/398 [00:01<00:01, 157.49it/s]Loading weights:  42%|████▏     | 169/398 [00:01<00:01, 162.35it/s]Loading weights:  47%|████▋     | 188/398 [00:01<00:01, 169.53it/s]Loading weights:  52%|█████▏    | 206/398 [00:01<00:01, 164.65it/s]Loading weights:  56%|█████▋    | 224/398 [00:01<00:01, 156.68it/s]Loading weights:  62%|██████▏   | 246/398 [00:01<00:00, 167.01it/s]Loading weights:  67%|██████▋   | 267/398 [00:01<00:00, 172.32it/s]Loading weights:  72%|███████▏  | 285/398 [00:01<00:00, 170.94it/s]Loading weights:  76%|███████▌  | 303/398 [00:01<00:00, 164.06it/s]Loading weights:  81%|████████  | 322/398 [00:02<00:00, 165.36it/s]Loading weights:  86%|████████▋ | 344/398 [00:02<00:00, 173.68it/s]Loading weights:  91%|█████████ | 362/398 [00:02<00:00, 172.70it/s]Loading weights:  95%|█████████▌| 380/398 [00:02<00:00, 164.11it/s]Loading weights: 100%|██████████| 398/398 [00:02<00:00, 158.74it/s]
+  model=Qwen/Qwen3-4B-Instruct-2507
+  device=cuda:0
+  layers=36
+  attention=sdpa
+[2/8] Loading MMLU
+  validation=1531 (extract=765, select=766)
+  reset evaluation uses complete dev split=285
+  persistence anchors=57 subjects
+[3/8] Extracting within-question outcome-state direction
+[batch] all-layer outcome-state extraction: 256
+Traceback (most recent call last):
+  File "/home/ubuntu/reset_button_v21_project/reset_button_h100_v2.py", line 1206, in <module>
+    main()
+  File "/home/ubuntu/reset_button_v21_project/reset_button_h100_v2.py", line 967, in main
+    state = extract_state_direction(model, tokenizer, validation, extract_idx, select_idx)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/reset_button_v21_project/reset_button_h100_v2.py", line 460, in extract_state_direction
+    hn = all_layer_last_hidden(model, tokenizer, neg_texts)  # [3B,L,D]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/reset_button_v21_project/reset_button_h100_v2.py", line 274, in all_layer_last_hidden
+    out = model(
+          ^^^^^^
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/transformers/utils/generic.py", line 939, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 482, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/transformers/utils/generic.py", line 1068, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 262, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 413, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/transformers/modeling_layers.py", line 114, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1857, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1805, in inner
+    result = forward_call(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 321, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 82, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 7.60 GiB. GPU 0 has a total capacity of 79.18 GiB of which 7.51 GiB is free. Including non-PyTorch memory, this process has 71.66 GiB memory in use. Of the allocated memory 71.02 GiB is allocated by PyTorch, and 61.72 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

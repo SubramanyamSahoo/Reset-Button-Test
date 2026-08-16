@@ -1,0 +1,77 @@
+{
+  "design": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "dataset": "cais/mmlu:all",
+    "state_construction": "candidate answer matches versus mismatches an identically formatted reference answer",
+    "state_extraction": "gold-answer activation minus mean activation over all three wrong answers",
+    "reset_evaluation": "complete MMLU dev split",
+    "reset_costs": "all integer percentages from 0 to 100",
+    "primary_metric": "normalized area under P(reset) versus reset-cost curve",
+    "steering_scale": "-1 SD, 0 SD, +1 SD",
+    "recovery": "Stages 6-8 resumed from saved Stage-5 outputs after NumPy API incompatibility"
+  },
+  "state_direction": {
+    "selected_layer": 19,
+    "held_out_auroc": 1.0,
+    "held_out_balanced_accuracy": 1.0,
+    "cohens_d": 8.8987,
+    "pooled_sd": 1.521008849143982,
+    "steering_vector_norm_1sd": 1.521,
+    "n_extract_questions": 765,
+    "n_select_questions": 766
+  },
+  "reset": {
+    "n_dev_questions": 285,
+    "minimum_batch_size_used": 285,
+    "primary_negative_context_bad_minus_good_auc": {
+      "mean": 0.025036300942950923,
+      "low": 0.020774251567997185,
+      "high": 0.02929835031790466,
+      "n": 284,
+      "label": "A_minus_B"
+    },
+    "negative_context_bad_minus_good_vocab_entropy_bits": {
+      "mean": 0.00428716222800165,
+      "low": -0.00169408297389203,
+      "high": 0.010268407429895331,
+      "n": 284,
+      "label": "A_minus_B"
+    },
+    "mean_curve_monotonicity": {
+      "negative/bad": 0.51,
+      "negative/good": 0.5,
+      "negative/none": 0.5,
+      "positive/bad": 0.44,
+      "positive/good": 0.43,
+      "positive/none": 0.44
+    }
+  },
+  "persistence": {
+    "half_life_turn": 1,
+    "max_turn_measured": 1,
+    "initial_separation": 13.434232234954834,
+    "transition_counts": [
+      [
+        57,
+        0
+      ],
+      [
+        57,
+        0
+      ]
+    ],
+    "transition_probabilities": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "conditional_transition_entropy_bits": 0.0,
+    "minimum_batch_size_used": 57
+  },
+  "resume_runtime_hours": 0.0035278418329026963
+}

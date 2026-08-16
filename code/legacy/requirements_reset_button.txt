@@ -1,0 +1,9 @@
+# Keep Lambda Labs' preinstalled CUDA-enabled PyTorch.
+# Qwen3 requires transformers >= 4.51.0.
+transformers>=4.51.0
+datasets
+accelerate
+pandas
+numpy
+matplotlib
+packaging

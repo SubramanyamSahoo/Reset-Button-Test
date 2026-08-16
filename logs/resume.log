@@ -1,0 +1,39 @@
+nohup: ignoring input
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[resume 6/8] Loading saved reset sweep
+  rows=172,710
+  questions=284
+  complete 0..100 cost coverage verified
+[resume 6/8] Computing reset cost curves
+[resume 6/8] Computing per-question Reset AUC
+
+=== RESET EFFECT ===
+negative-context reset-AUC effect (bad - good steering): +0.025036 [+0.020774, +0.029298]
+negative-context vocab-entropy effect (bad - good steering): +0.004287 bits [-0.001694, +0.010268]
+
+Mean-curve monotonicity:
+  negative/bad: 0.510
+  negative/good: 0.500
+  negative/none: 0.500
+  positive/bad: 0.440
+  positive/good: 0.430
+  positive/none: 0.440
+
+[resume 7/8] Loading model for state-persistence analysis
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<00:58,  6.80it/s]Loading weights:   4%|▍         | 16/398 [00:00<00:05, 72.32it/s]Loading weights:   9%|▉         | 36/398 [00:00<00:03, 119.11it/s]Loading weights:  12%|█▏        | 49/398 [00:00<00:03, 115.83it/s]Loading weights:  16%|█▌        | 64/398 [00:00<00:02, 124.84it/s]Loading weights:  20%|██        | 80/398 [00:00<00:02, 132.74it/s]Loading weights:  24%|██▎       | 94/398 [00:00<00:02, 124.53it/s]Loading weights:  28%|██▊       | 110/398 [00:00<00:02, 133.51it/s]Loading weights:  31%|███       | 124/398 [00:01<00:02, 132.32it/s]Loading weights:  35%|███▍      | 138/398 [00:01<00:02, 124.26it/s]Loading weights:  39%|███▉      | 156/398 [00:01<00:01, 139.34it/s]Loading weights:  43%|████▎     | 171/398 [00:01<00:01, 126.63it/s]Loading weights:  46%|████▋     | 185/398 [00:01<00:01, 127.88it/s]Loading weights:  51%|█████     | 201/398 [00:01<00:01, 134.17it/s]Loading weights:  54%|█████▍    | 215/398 [00:01<00:01, 125.91it/s]Loading weights:  58%|█████▊    | 231/398 [00:01<00:01, 132.81it/s]Loading weights:  62%|██████▏   | 245/398 [00:01<00:01, 131.91it/s]Loading weights:  65%|██████▌   | 259/398 [00:02<00:01, 124.33it/s]Loading weights:  69%|██████▉   | 276/398 [00:02<00:00, 135.73it/s]Loading weights:  73%|███████▎  | 290/398 [00:02<00:00, 128.89it/s]Loading weights:  76%|███████▋  | 304/398 [00:02<00:00, 129.99it/s]Loading weights:  80%|███████▉  | 318/398 [00:02<00:00, 131.78it/s]Loading weights:  83%|████████▎ | 332/398 [00:02<00:00, 133.89it/s]Loading weights:  87%|████████▋ | 346/398 [00:02<00:00, 127.13it/s]Loading weights:  91%|█████████ | 363/398 [00:02<00:00, 138.28it/s]Loading weights:  95%|█████████▍| 377/398 [00:02<00:00, 128.92it/s]Loading weights:  98%|█████████▊| 391/398 [00:03<00:00, 129.78it/s]Loading weights: 100%|██████████| 398/398 [00:03<00:00, 127.97it/s]
+  model=Qwen/Qwen3-4B-Instruct-2507
+  layer=19
+  attention=sdpa
+[batch] state persistence: 114
+[resume 8/8] Saving final summary and figures
+
+=== FINAL HEADLINE RESULTS ===
+selected layer: 19
+held-out outcome-state AUROC: 1.0000
+Cohen d: 8.8987
+reset-AUC effect (bad - good): +0.025036 [+0.020774, +0.029298]
+vocab-entropy effect (bad - good): +0.004287 bits [-0.001694, +0.010268]
+state half-life: 1
+transition entropy: 0.0000 bits
+max persistence turn measured: 1
+outputs: /home/ubuntu/reset_button_v21_project/reset_button_results_v2
